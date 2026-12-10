@@ -10,6 +10,81 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Documentation cards use the same horizontal slider pattern as Skills and Projects */
+    .doc-slider .slider-track {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      padding-bottom: 8px;
+    }
+    .doc-slider .slider-track::-webkit-scrollbar { display: none; }
+    .doc-slider .doc-card {
+      flex: 0 0 calc((100% - 40px) / 3);
+      min-width: 260px;
+      scroll-snap-align: start;
+    }
+    @media (max-width: 760px) {
+      .doc-slider .doc-card { flex-basis: min(82%, 340px); }
+    }
+
+    /* Automation video card preview */
+    .automation-snap { overflow: hidden; }
+    .automation-preview {
+      width: 100%;
+      height: 100%;
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #111c35, #172b4d);
+      color: #e2e8f0;
+    }
+    .automation-code {
+      font-family: monospace;
+      font-size: 18px;
+      font-weight: 700;
+      color: #7dd3fc;
+    }
+    .automation-play {
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(125, 211, 252, 0.5);
+      border-radius: 50%;
+      color: #7dd3fc;
+      font-size: 17px;
+    }
+    .automation-caption {
+      font-family: monospace;
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: #cbd5e1;
+    }
+    /* Automation video modal */
+    .automation-box { width: min(100%, 1100px); }
+    .automation-video-wrap {
+      width: 100%;
+      margin-top: 20px;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #000;
+    }
+    .automation-video-wrap video {
+      display: block;
+      width: 100%;
+      max-height: 70vh;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+    }
+  </style>
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -178,7 +253,21 @@
 
     <section class="section container" id="documentation">
       <div class="section-heading"><div><p class="section-kicker">TEST DOCUMENTATION</p><h2>How I document testing</h2></div><p>Demonstration samples on a demo app. No client data.</p></div>
-      <div class="doc-cards"><button type="button" class="doc-card" data-open="doc-m0"><span class="doc-card-title">Sample QA document</span><span class="doc-card-sub">Living project document · 9 sections</span><span class="doc-snap" aria-hidden="true"></span><span class="doc-card-cta">Open ⤢</span></button><button type="button" class="doc-card" data-open="doc-m1"><span class="doc-card-title">Functional test cases</span><span class="doc-card-sub">5 sample cases · priority and result</span><span class="doc-snap" aria-hidden="true"></span><span class="doc-card-cta">Open ⤢</span></button><button type="button" class="doc-card" data-open="doc-m2"><span class="doc-card-title">Sample bug reports</span><span class="doc-card-sub">3 sample defects · severity and status</span><span class="doc-snap" aria-hidden="true"></span><span class="doc-card-cta">Open ⤢</span></button></div>
+      <div class="projects-slider doc-slider">
+        <div class="slider-controls">
+          <span class="mono slider-count"></span>
+          <div>
+            <button type="button" class="slider-btn" data-slide="prev" aria-label="Previous documentation samples">←</button>
+            <button type="button" class="slider-btn" data-slide="next" aria-label="Next documentation samples">→</button>
+          </div>
+        </div>
+        <div class="slider-track" tabindex="0" aria-label="Testing documentation samples">
+          <button type="button" class="doc-card" data-open="doc-m0"><span class="doc-card-title">Sample QA document</span><span class="doc-card-sub">Living project document · 9 sections</span><span class="doc-snap" aria-hidden="true"></span><span class="doc-card-cta">Open ⤢</span></button>
+          <button type="button" class="doc-card" data-open="doc-m1"><span class="doc-card-title">Functional test cases</span><span class="doc-card-sub">5 sample cases · priority and result</span><span class="doc-snap" aria-hidden="true"></span><span class="doc-card-cta">Open ⤢</span></button>
+          <button type="button" class="doc-card" data-open="doc-m2"><span class="doc-card-title">Sample bug reports</span><span class="doc-card-sub">3 sample defects · severity and status</span><span class="doc-snap" aria-hidden="true"></span><span class="doc-card-cta">Open ⤢</span></button>
+          <button type="button" class="doc-card" data-open="doc-m3"><span class="doc-card-title">Sample Automation Code</span><span class="doc-card-sub">Playwright + TypeScript · Automation demo</span><span class="doc-snap automation-snap" aria-hidden="true"><span class="automation-preview"><span class="automation-code">&lt; Playwright /&gt;</span><span class="automation-play">▶</span><span class="automation-caption">AUTOMATION DEMO</span></span></span><span class="doc-card-cta">Open ⤢</span></button>
+        </div>
+      </div>
       <dialog id="doc-m0" class="doc-modal" aria-label="Sample QA document"><button type="button" class="doc-close" aria-label="Close">×</button><div class="doc-box"><h3>Sample QA document</h3>
         <p class="doc-sub">A living project document that QA maintains from kickoff to release, so anyone can understand the product without depending on developers or the PM. Demo content only.</p>
         <div class="qa-doc">
@@ -193,6 +282,7 @@
       </div></dialog><dialog id="doc-m2" class="doc-modal" aria-label="Sample bug reports"><button type="button" class="doc-close" aria-label="Close">×</button><div class="doc-box"><h3>Sample bug reports</h3>
         <div class="doc-scroll"><table class="doc-table"><thead><tr><th>ID</th><th>Title</th><th>Severity</th><th>Steps to reproduce</th><th>Expected vs actual</th><th>Status</th></tr></thead><tbody><tr><td class="mono">BUG-001</td><td><b>Weak password accepted on sign up</b></td><td><span class="pill high">High</span></td><td>1. Open Sign up. 2. Enter "a" as the password. 3. Submit.</td><td>Expected: minimum-length error. Actual: account is created.</td><td><span class="pill open">Open</span></td></tr><tr><td class="mono">BUG-002</td><td><b>Last record missing from results table</b></td><td><span class="pill medium">Medium</span></td><td>1. Insert 10 records. 2. Open the records page.</td><td>Expected: 10 rows. Actual: 9 rows shown.</td><td><span class="pill fixed">Fixed</span></td></tr><tr><td class="mono">BUG-003</td><td><b>Duplicate entry on double-click of Submit</b></td><td><span class="pill low">Low</span></td><td>1. Fill the form. 2. Double-click Submit.</td><td>Expected: one entry. Actual: two identical entries.</td><td><span class="pill verified">Verified</span></td></tr></tbody></table></div>
       </div></dialog>
+      <dialog id="doc-m3" class="doc-modal" aria-label="Sample Automation Code"><button type="button" class="doc-close" aria-label="Close">×</button><div class="doc-box automation-box"><h3>Sample Automation Code</h3><p class="doc-sub">A quick look at my end-to-end automation workflow. <a class="plink automation-github-link" href="https://github.com/Chinmay2305/playwright-workspace" target="_blank" rel="noopener noreferrer">View the complete implementation on GitHub <span>↗</span></a></p><div class="automation-video-wrap"><video id="automation-video" controls muted playsinline preload="metadata"><source src="assets/automation.mp4" type="video/mp4">Your browser does not support HTML5 video.</video></div></div></dialog>
     </section>
 
     
@@ -395,24 +485,71 @@
 <script>
   (function(){
     var snaps=[];
+
     document.querySelectorAll('.doc-card').forEach(function(card){
       var dlg=document.getElementById(card.dataset.open);
-      var src=dlg.querySelector('.qa-doc')||dlg.querySelector('.doc-scroll');
       var snap=card.querySelector('.doc-snap');
+      var video=dlg.querySelector('video');
+
+      // The automation card has a video modal, so it does not need a cloned document preview.
+      if(video){
+        card.addEventListener('click',function(){
+          dlg.showModal();
+          document.documentElement.style.overflow='hidden';
+          video.currentTime=0;
+          video.play().catch(function(error){
+            console.log('Video autoplay was prevented:',error);
+          });
+        });
+        return;
+      }
+
+      // Existing document-card preview behaviour.
+      var src=dlg.querySelector('.qa-doc')||dlg.querySelector('.doc-scroll');
       var c=src.cloneNode(true);
       c.querySelectorAll('[id]').forEach(function(n){n.removeAttribute('id');});
-      c.setAttribute('inert','');c.style.width='900px';c.style.margin='0';
-      snap.appendChild(c);snaps.push(snap);
-      card.addEventListener('click',function(){dlg.showModal();document.documentElement.style.overflow='hidden';});
+      c.setAttribute('inert','');
+      c.style.width='900px';
+      c.style.margin='0';
+      snap.appendChild(c);
+      snaps.push(snap);
+
+      card.addEventListener('click',function(){
+        dlg.showModal();
+        document.documentElement.style.overflow='hidden';
+      });
     });
+
     document.querySelectorAll('.doc-modal').forEach(function(d){
-      d.addEventListener('click',function(e){if(e.target===d)d.close();});
-      d.querySelector('.doc-close').addEventListener('click',function(){d.close();});
-      d.addEventListener('close',function(){document.documentElement.style.overflow='';});
+      var video=d.querySelector('video');
+
+      d.addEventListener('click',function(e){
+        if(e.target===d) d.close();
+      });
+
+      d.querySelector('.doc-close').addEventListener('click',function(){
+        d.close();
+      });
+
+      d.addEventListener('close',function(){
+        document.documentElement.style.overflow='';
+        if(video){
+          video.pause();
+          video.currentTime=0;
+        }
+      });
     });
-    function fit(){snaps.forEach(function(s){var c=s.firstElementChild;c.style.transform='scale('+(s.clientWidth/900)+')';});}
-    fit();window.addEventListener('resize',fit);
+
+    function fit(){
+      snaps.forEach(function(s){
+        var c=s.firstElementChild;
+        c.style.transform='scale('+(s.clientWidth/900)+')';
+      });
+    }
+
+    fit();
+    window.addEventListener('resize',fit);
   })();
-  </script>
+</script>
 </body>
 </html>
